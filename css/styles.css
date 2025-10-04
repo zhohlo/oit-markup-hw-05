@@ -421,15 +421,146 @@
   --light-color:#f4f4fd;
 }
 
-/* Змінні, що використовуються в модалці */
+/* ================== VARS ================== */
 :root{
+  --accent-color:#4d5ae5;
+  --light-color:#f4f4fd;
+
+  /* модалка */
   --title-color:#2e2f42;  /* для параграфа в модалці */
-  --muted-color:#8e8f99;  /* для підписів (label) */
+  --muted-color:#8e8f99;  /* для label */
   --brand:#4d5ae5;        /* акцент і фокус */
-  --brand-dark:#404bbf;   /* ховер/фокус кнопок */
+  --brand-dark:#404bbf;   /* hover/focus кнопок */
   --light:#F4F4FD;        /* світла іконка/текст */
 }
 
+/* ================== FOOTER ================== */
+.footer { background-color:#2e2f42; padding:100px 0; }
+
+.footer_wrap{
+  display:flex;
+  align-items:baseline;
+}
+
+.footer_col{ margin-right:120px; }
+
+.footer-logo{
+  display:inline-block;
+  margin-bottom:16px;
+  font-family:"Raleway",sans-serif;
+  font-weight:700;
+  font-size:18px;
+  line-height:1.17;
+  letter-spacing:0.03em;
+  text-transform:uppercase;
+  color:#4d5ae5;
+  text-decoration:none;
+}
+.footer-logo-accent{ color:#f4f4fd; }
+
+.footer-description{
+  max-width:264px;
+  line-height:1.5;
+  letter-spacing:0.02em;
+  color:#f4f4fd;
+}
+
+/* соцмережі */
+.social-title{
+  margin:0 0 16px;
+  font-weight:500;
+  font-size:16px;
+  line-height:1.5;
+  letter-spacing:0.02em;
+  color:#ffffff;
+}
+.social-list{
+  display:flex;
+  gap:16px;
+  list-style:none;
+  padding:0;
+  margin:0;
+}
+.social-item{ width:40px; height:40px; }
+.social-link{
+  width:100%; height:100%;
+  display:flex; align-items:center; justify-content:center;
+  border-radius:50%;
+  background-color:var(--accent-color);
+  transition:background-color 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.social-link:hover,
+.social-link:focus{ background-color:#31d0aa; }
+.social-icon{ width:24px; height:24px; fill:var(--light-color); }
+
+/* ================== FOOTER SUBSCRIBE (ЧЕКЛИСТ) ================== */
+/* Контейнер для форми */
+.subscribe {}
+
+/* 1-й дочірній елемент — параграф */
+.subscribe-title{
+  margin-bottom:16px;      /* margin-bottom:16px — вимога */
+  font-weight:500;         /* 500 — вимога */
+  font-size:16px;          /* 16px — вимога */
+  line-height:1.5;         /* 1.5 — вимога */
+  letter-spacing:0.02em;   /* 0.02em — вимога */
+  color:#ffffff;           /* #ffffff — вимога */
+}
+
+/* 2-й — form */
+.subscribe-form{
+  display:flex;            /* вимога */
+  gap:24px;                /* gap 24px — вимога */
+}
+
+/* label (клас є за вимогою неймінгу) */
+.subscribe-label{}
+
+/* input усередині label (перший дочірній) */
+.subscribe-input{
+  width:264px;             /* вимога */
+  height:40px;             /* вимога */
+  border:1px solid #ffffff;/* вимога */
+  background-color:transparent; /* вимога */
+  font-size:12px;          /* вимога */
+  line-height:2;           /* вимога */
+  letter-spacing:0.04em;   /* вимога */
+  padding-left:16px;       /* вимога */
+  box-shadow:0px 4px 4px rgba(0, 0, 0, 0.15); /* вимога */
+  border-radius:4px;       /* вимога */
+  color:#ffffff;           /* вимога */
+}
+.subscribe-input::placeholder{ color:#ffffff; } /* вимога */
+
+/* 2-й дочірній елемент form — кнопка */
+.subscribe-btn{
+  min-width:165px;         /* вимога */
+  height:40px;             /* вимога */
+  display:flex;            /* вимога */
+  justify-content:center;  /* вимога */
+  align-items:center;      /* вимога */
+  font-family:"Roboto", sans-serif; /* вимога */
+  font-size:16px;          /* вимога */
+  font-weight:500;         /* вимога */
+  line-height:1.5;         /* вимога */
+  letter-spacing:0.04em;   /* вимога */
+  color:#ffffff;           /* вимога */
+  cursor:pointer;          /* вимога */
+  background-color:#4D5AE5;/* вимога */
+  border:none;             /* вимога */
+  border-radius:4px;       /* вимога */
+  transition:background-color 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.subscribe-btn:hover,
+.subscribe-btn:focus{ background-color:#404bbf; } /* UX-ховер */
+
+.subscribe-icon{
+  margin-left:16px; /* вимога: відступ іконки */
+  width:24px;       /* вимога */
+  height:24px;      /* вимога */
+}
+
+/* ================== MODAL (ЧЕКЛИСТ) ================== */
 /* Оверлей */
 .modal-overlay{
   position:fixed; /* вимога */
@@ -442,8 +573,7 @@
     opacity 250ms cubic-bezier(0.4, 0, 0.2, 1),
     visibility 250ms cubic-bezier(0.4, 0, 0.2, 1); /* вимога */
 }
-
-/* Додатково для керування видимістю (опційно) */
+/* Керування видимістю (опційно) */
 .modal-overlay.is-hidden{
   opacity:0;
   visibility:hidden;
@@ -507,7 +637,7 @@
   line-height:1.5;      /* вимога */
   text-align:center;    /* вимога */
   letter-spacing:0.02em;/* вимога */
-  color:var(--title-color); /* вимога: css-змінна із значенням #2E2F42 */
+  color:var(--title-color); /* вимога */
   margin-bottom:16px;   /* вимога */
 }
 
@@ -524,7 +654,7 @@
   font-size:12px;         /* вимога */
   line-height:1.17;       /* вимога */
   letter-spacing:0.04em;  /* вимога */
-  color:var(--muted-color); /* вимога: css-змінна зі #8e8f99 */
+  color:var(--muted-color); /* вимога */
 }
 
 /* Обгортка інпуту + іконки */
@@ -575,6 +705,8 @@
 
 /* Чекбокс */
 .check-wrap{ margin-bottom:24px; } /* вимога */
+
+/* прихований нативний чекбокс */
 .visually-hidden{
   position:absolute !important;
   clip:rect(0 0 0 0) !important;
@@ -586,12 +718,14 @@
   padding:0 !important;
   border:0 !important;
 }
+
 .check-label{
   font-size:12px;         /* вимога */
   line-height:1.17;       /* вимога */
   letter-spacing:0.04em;  /* вимога */
   color:var(--muted-color); /* вимога */
 }
+
 /* Кастомна коробка */
 .check-box{
   width:16px; height:16px;            /* вимога */
@@ -619,7 +753,7 @@
 /* Посилання на політику */
 .policy-link{ color:var(--brand); } /* вимога */
 
-/* Кнопка надсилання */
+/* Кнопка надсилання (submit у модалці) */
 .send-btn{
   display:block;            /* вимога */
   min-width:169px;          /* вимога */
@@ -634,8 +768,8 @@
   background-color:#4D5AE5; /* вимога */
   border:none;              /* вимога */
   transition:background-color 250ms cubic-bezier(0.4, 0, 0.2, 1); /* вимога */
-  margin:0 auto; /* центрування */
-  border-radius:4px; /* узгоджено зі стилістикою */
+  margin:0 auto;            /* центрування */
+  border-radius:4px;
 }
 .send-btn:hover,
 .send-btn:focus{ background-color:#404bbf; }

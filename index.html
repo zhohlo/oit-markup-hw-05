@@ -304,24 +304,95 @@
 </section>
 </main>
 
+<!-- ===== Footer ===== -->
 <footer class="footer">
-<!-- Модальне вікно: оверлей + вікно -->
+  <div class="container footer_wrap">
+    <!-- колонка 1: логотип + опис (залишаю як є / за потреби підлаштуй під свій футер) -->
+    <div class="footer_col">
+      <a class="footer-logo" href="./index.html">
+        Web<span class="footer-logo-accent">Studio</span>
+      </a>
+      <p class="footer-description">
+        Increase the flow of customers and sales for your business with digital
+        marketing & growth solutions.
+      </p>
+    </div>
+
+    <!-- колонка 2: соцмережі (опційно) -->
+    <div class="social">
+      <p class="social-title">Social media</p>
+      <ul class="social-list">
+        <li class="social-item">
+          <a class="social-link" href="#" aria-label="Instagram">
+            <svg class="social-icon" width="24" height="24">
+              <use href="./images/icons.svg#icon-instagram-2"></use>
+            </svg>
+          </a>
+        </li>
+        <li class="social-item">
+          <a class="social-link" href="#" aria-label="Twitter">
+            <svg class="social-icon" width="24" height="24">
+              <use href="./images/icons.svg#icon-twitter-1"></use>
+            </svg>
+          </a>
+        </li>
+        <li class="social-item">
+          <a class="social-link" href="#" aria-label="Facebook">
+            <svg class="social-icon" width="24" height="24">
+              <use href="./images/icons.svg#icon-facebook-1"></use>
+            </svg>
+          </a>
+        </li>
+        <li class="social-item">
+          <a class="social-link" href="#" aria-label="LinkedIn">
+            <svg class="social-icon" width="24" height="24">
+              <use href="./images/icons.svg#icon-linkedin-1"></use>
+            </svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- колонка 3: контейнер форми підписки (ВИМОГИ ЧЕКЛИСТУ) -->
+    <div class="subscribe">
+      <p class="subscribe-title">Subscribe</p>
+
+      <form class="subscribe-form" action="#" method="post" novalidate>
+        <label class="subscribe-label">
+          <input
+            class="subscribe-input"
+            type="email"
+            name="user-email"
+            placeholder="E-mail"
+          />
+        </label>
+
+        <button class="subscribe-btn" type="submit">
+          Subscribe
+          <svg class="subscribe-icon" width="24" height="24">
+            <use href="./images/icons.svg#icon-send"></use>
+          </svg>
+        </button>
+      </form>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== Modal (після футера) ===== -->
 <div class="modal-overlay">
   <div class="modal-window">
-    <!-- Кнопка закриття -->
+    <!-- кнопка закриття -->
     <button class="modal-close" type="button" aria-label="Close modal">
       <svg class="modal-close-icon" width="8" height="8">
-        <use href="./images/icons.svg#icon-close-1"></use>
+        <use href="./images/icons.svg#icon-Vector"></use>
       </svg>
     </button>
 
-    <!-- Заголовковий параграф (2-й дочірній елемент всередині модалки) -->
-    <p class="modal-text">
-      Leave your contacts and we will call you back
-    </p>
+    <!-- заголовковий параграф -->
+    <p class="modal-text">Leave your contacts and we will call you back</p>
 
-    <!-- Форма (3-й дочірній елемент) -->
-    <form class="form" action="#" method="post" novalidate>
+    <!-- форма у модалці -->
+    <form class="modal-form" action="#" method="post" novalidate>
       <!-- Name -->
       <div class="field">
         <label class="field-label" for="user-name">Name</label>
@@ -332,9 +403,9 @@
             name="user-name"
             type="text"
           />
-          <svg class="field-icon" width="18" height="24">
-            <use href="./images/icons.svg#icon-person"></use>
-          </svg>
+        <svg class="field-icon" width="18" height="24">
+          <use href="./images/icons.svg#icon-Vector-1"></use>
+        </svg>
         </div>
       </div>
 
@@ -345,23 +416,23 @@
           <input
             class="field-input"
             id="user-phone"
-            name="user-name"
+            name="user-phone"
             type="text"
           />
-          <svg class="field-icon" width="18" height="24">
-            <use href="./images/icons.svg#icon-phone"></use>
-          </svg>
+        <svg class="field-icon" width="18" height="24">
+          <use href="./images/icons.svg#icon-Vector-3"></use>
+        </svg>
         </div>
       </div>
 
       <!-- Email -->
       <div class="field">
-        <label class="field-label" for="user-email">Email</label>
+        <label class="field-label" for="user-mail">Email</label>
         <div class="field-wrap">
           <input
             class="field-input"
-            id="user-email"
-            name="user-name"
+            id="user-mail"
+            name="user-email"
             type="text"
           />
           <svg class="field-icon" width="18" height="24">
@@ -381,7 +452,7 @@
         ></textarea>
       </div>
 
-      <!-- Privacy checkbox -->
+      <!-- Privacy -->
       <div class="check-wrap">
         <input
           class="check-input visually-hidden"
@@ -392,9 +463,9 @@
         />
         <label class="check-label" for="user-privacy">
           <span class="check-box">
-            <svg class="check-icon" width="10" height="8">
-              <use href="./images/icons.svg#icon-check"></use>
-            </svg>
+        <svg class="check-icon" width="10" height="8">
+          <use href="./images/icons.svg#icon-Line-1"></use>
+        </svg>
           </span>
           I accept the terms and conditions of the
           <a class="policy-link" href="#" target="_blank" rel="noopener">Privacy Policy</a>
@@ -406,6 +477,5 @@
     </form>
   </div>
 </div>
-</footer>
 </body>
 </html>
