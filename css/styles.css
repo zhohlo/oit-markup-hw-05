@@ -245,12 +245,13 @@
   overflow: hidden;
 }
 
-/* ВИМОГА: тінь саме для першого елемента */
+/* тінь тільки для першого елемента */
 .team-item:first-child {
-  box-shadow: 0px 1px 6px rgba(46, 47, 66, 0.08),
-              0px 1px 1px rgba(46, 47, 66, 0.16),
-              0px 2px 1px rgba(46, 47, 66, 0.08);
-  border-radius: 0 0 4px 4px;
+  box-shadow:
+    0px 1px 6px rgba(46, 47, 66, 0.08),
+    0px 1px 1px rgba(46, 47, 66, 0.16),
+    0px 2px 1px rgba(46, 47, 66, 0.08);
+  border-radius: 0px 0px 4px 4px;
 }
 
 .team-image {
@@ -259,9 +260,8 @@
   height: auto;
 }
 
-/* контейнер підпису */
 .team-card {
-  padding: 32px 0;
+  padding: 32px 0; /* обов’язково саме так */
 }
 
 .team-subtitle {
@@ -283,7 +283,7 @@
 }
 
 /* соцмережі */
-.social-list {
+.team-social-list {
   display: flex;
   justify-content: center;
   gap: 24px;
@@ -297,10 +297,10 @@
   height: 40px;
 }
 
-.social-link {
+.team-social-link {
   width: 100%;
   height: 100%;
-  background-color: var(--accent-color, #4d5ae5);
+  background-color: #4d5ae5;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -308,15 +308,16 @@
   transition: background-color 250ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* ✅ додані ефекти наведення */
-.social-link:hover,
-.social-link:focus {
+/* обов'язково окремо hover і focus */
+.team-social-link:hover {
+  background-color: #404bbf;
+}
+.team-social-link:focus {
   background-color: #404bbf;
 }
 
-/* ✅ колір іконки через змінну */
 .social-icon {
-  fill: var(--light-color, #f4f4fd);
+  fill: #f4f4fd;
 }
 
 /* Четверта секція */
@@ -420,75 +421,221 @@
   --light-color:#f4f4fd;
 }
 
-/* Футер секція */
-.footer { background-color:#2e2f42; padding:100px 0; }
-
-/* flex-обгортка у футері */
-.footer_wrap{
-  display:flex;              /* елементи в рядок */
-  align-items:baseline;      /* вирівнювання по базовій */
+/* Змінні, що використовуються в модалці */
+:root{
+  --title-color:#2e2f42;  /* для параграфа в модалці */
+  --muted-color:#8e8f99;  /* для підписів (label) */
+  --brand:#4d5ae5;        /* акцент і фокус */
+  --brand-dark:#404bbf;   /* ховер/фокус кнопок */
+  --light:#F4F4FD;        /* світла іконка/текст */
 }
 
-/* перша колонка */
-.footer_col{ margin-right:120px; }
-
-.footer-logo{
-  display:inline-block;
-  margin-bottom:16px;
-  font-family:"Raleway",sans-serif;
-  font-weight:700;
-  font-size:18px;
-  line-height:1.17;
-  letter-spacing:0.03em;
-  text-transform:uppercase;
-  color:#4d5ae5;
-  text-decoration:none;
-}
-.footer-logo-accent{ color:#f4f4fd; }
-
-.footer-description{
-  max-width:264px;
-  line-height:1.5;
-  letter-spacing:0.02em;
-  color:#f4f4fd;
+/* Оверлей */
+.modal-overlay{
+  position:fixed; /* вимога */
+  top:0;          /* вимога */
+  left:0;         /* вимога */
+  width:100%;     /* вимога */
+  height:100%;    /* вимога */
+  background-color:rgba(46, 47, 66, 0.4); /* вимога */
+  transition:
+    opacity 250ms cubic-bezier(0.4, 0, 0.2, 1),
+    visibility 250ms cubic-bezier(0.4, 0, 0.2, 1); /* вимога */
 }
 
-/* колонка соцмереж */
-.social-title{
-  margin:0 0 16px;
-  font-weight:500;
-  font-size:16px;
-  line-height:1.5;
-  letter-spacing:0.02em;
-  color:#ffffff;
+/* Додатково для керування видимістю (опційно) */
+.modal-overlay.is-hidden{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
 }
 
-.social-list{
-  display:flex;
-  gap:16px;
-  list-style:none;
-  padding:0;
-  margin:0;
+/* Вікно */
+.modal-window{
+  position:absolute;   /* вимога */
+  top:50%;             /* вимога */
+  left:50%;            /* вимога */
+  transform:translate(-50%, -50%); /* вимога */
+  width:408px;         /* вимога */
+  min-height:584px;    /* вимога */
+  background:#fcfcfc;  /* вимога */
+  box-shadow:          /* вимога */
+    0px 1px 1px rgba(0, 0, 0, 0.14),
+    0px 1px 3px rgba(0, 0, 0, 0.12),
+    0px 2px 1px rgba(0, 0, 0, 0.2);
+  border-radius:4px;   /* вимога */
+  transition:transform 250ms cubic-bezier(0.4, 0, 0.2, 1); /* вимога */
+  padding:72px 24px 24px 24px; /* вимога */
 }
 
-.social-item{ width:40px; height:40px; }
-
-.social-link{
-  width:100%;
-  height:100%;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  border-radius:50%;
-  background-color:var(--accent-color);
-  transition:background-color 250ms cubic-bezier(0.4, 0, 0.2, 1);
+/* Кнопка закриття */
+.modal-close{
+  position:absolute; /* вимога */
+  top:24px;          /* вимога */
+  right:24px;        /* вимога */
+  width:24px;        /* вимога */
+  height:24px;       /* вимога */
+  border-radius:50%; /* вимога */
+  display:flex;      /* вимога */
+  align-items:center;/* вимога */
+  justify-content:center; /* вимога */
+  background-color:#e7e9fc; /* вимога */
+  border:1px solid rgba(0, 0, 0, 0.1); /* вимога */
+  padding:0;         /* вимога */
+  cursor:pointer;    /* вимога */
+  transition:
+    background-color 250ms cubic-bezier(0.4, 0, 0.2, 1),
+    border 250ms cubic-bezier(0.4, 0, 0.2, 1); /* вимога */
+}
+.modal-close:hover,
+.modal-close:focus{
+  background-color:#404bbf; /* вимога */
+  border:none;              /* вимога */
+}
+.modal-close-icon{
+  transition:fill 250ms cubic-bezier(0.4, 0, 0.2, 1); /* вимога */
+}
+.modal-close:hover .modal-close-icon,
+.modal-close:focus .modal-close-icon{
+  fill:#ffffff; /* вимога */
 }
 
-.social-link:hover,
-.social-link:focus{ background-color:#31d0aa; }
-
-.social-icon{
-  width:24px;
-  height:24px;
-  fill:var(--light-color);   /* працює, якщо у спрайті немає жорсткого fill */
+/* Заголовковий параграф */
+.modal-text{
+  font-weight:500;      /* вимога */
+  font-size:16px;       /* вимога */
+  line-height:1.5;      /* вимога */
+  text-align:center;    /* вимога */
+  letter-spacing:0.02em;/* вимога */
+  color:var(--title-color); /* вимога: css-змінна із значенням #2E2F42 */
+  margin-bottom:16px;   /* вимога */
 }
+
+/* Форма */
+.form{}
+
+/* Блок поля */
+.field{ margin-bottom:8px; } /* вимога */
+
+/* Підпис поля */
+.field-label{
+  display:block;          /* вимога */
+  margin-bottom:4px;      /* вимога */
+  font-size:12px;         /* вимога */
+  line-height:1.17;       /* вимога */
+  letter-spacing:0.04em;  /* вимога */
+  color:var(--muted-color); /* вимога: css-змінна зі #8e8f99 */
+}
+
+/* Обгортка інпуту + іконки */
+.field-wrap{ position:relative; } /* вимога */
+
+/* Текстовий інпут */
+.field-input{
+  width:100%;                 /* вимога */
+  height:40px;                /* вимога */
+  border:1px solid rgba(46, 47, 66, 0.4); /* вимога */
+  border-radius:4px;          /* вимога */
+  background-color:transparent; /* вимога */
+  padding-left:38px;          /* вимога */
+  outline:transparent;        /* вимога */
+  transition:border-color 250ms cubic-bezier(0.4, 0, 0.2, 1); /* вимога */
+}
+.field-input:focus{ border-color:#4D5AE5; } /* вимога */
+
+/* Іконка в полі */
+.field-icon{
+  position:absolute;   /* вимога */
+  left:16px;           /* вимога */
+  top:50%;             /* вимога */
+  transform:translateY(-50%); /* вимога */
+  transition:fill 250ms cubic-bezier(0.4, 0, 0.2, 1); /* вимога */
+}
+/* колір іконки при фокусі інпуту */
+.field-input:focus + .field-icon{ fill:#4D5AE5; } /* вимога */
+
+/* Довге поле (textarea) */
+.field-long{ margin-bottom:16px; } /* вимога */
+.text-field{
+  width:100%;               /* вимога */
+  height:120px;             /* вимога */
+  font-size:12px;           /* вимога */
+  line-height:1.17;         /* вимога */
+  letter-spacing:0.04em;    /* вимога */
+  color:rgba(46, 47, 66, 0.4); /* вимога */
+  border:1px solid rgba(46, 47, 66, 0.4); /* вимога */
+  border-radius:4px;        /* вимога */
+  background-color:transparent; /* вимога */
+  padding:8px 16px;         /* вимога */
+  outline:transparent;      /* вимога */
+  resize:none;              /* вимога */
+  transition:border-color 250ms cubic-bezier(0.4, 0, 0.2, 1); /* вимога */
+}
+.text-field:focus{ border-color:#4D5AE5; } /* вимога */
+
+/* Чекбокс */
+.check-wrap{ margin-bottom:24px; } /* вимога */
+.visually-hidden{
+  position:absolute !important;
+  clip:rect(0 0 0 0) !important;
+  clip-path:inset(50%) !important;
+  width:1px !important;
+  height:1px !important;
+  margin:-1px !important;
+  overflow:hidden !important;
+  padding:0 !important;
+  border:0 !important;
+}
+.check-label{
+  font-size:12px;         /* вимога */
+  line-height:1.17;       /* вимога */
+  letter-spacing:0.04em;  /* вимога */
+  color:var(--muted-color); /* вимога */
+}
+/* Кастомна коробка */
+.check-box{
+  width:16px; height:16px;            /* вимога */
+  border:1px solid rgba(46, 47, 66, 0.4); /* вимога */
+  border-radius:2px;                  /* вимога */
+  transition:
+    background-color 250ms cubic-bezier(0.4, 0, 0.2, 1),
+    border 250ms cubic-bezier(0.4, 0, 0.2, 1),
+    fill 250ms cubic-bezier(0.4, 0, 0.2, 1); /* вимога */
+  display:inline-flex;                /* вимога */
+  align-items:center;                 /* вимога */
+  justify-content:center;             /* вимога */
+  fill:transparent;                   /* вимога */
+  margin-right:8px;
+  vertical-align:middle;
+}
+
+/* Стан checked — зміни для span і іконки */
+.check-input:checked + .check-label .check-box{
+  background-color:var(--brand-dark); /* вимога */
+  border:none;                        /* вимога */
+  fill:var(--light);                  /* вимога */
+}
+
+/* Посилання на політику */
+.policy-link{ color:var(--brand); } /* вимога */
+
+/* Кнопка надсилання */
+.send-btn{
+  display:block;            /* вимога */
+  min-width:169px;          /* вимога */
+  height:56px;              /* вимога */
+  font-family:"Roboto", sans-serif; /* вимога */
+  font-size:16px;           /* вимога */
+  font-weight:500;          /* вимога */
+  line-height:1.5;          /* вимога */
+  letter-spacing:0.04em;    /* вимога */
+  color:#ffffff;            /* вимога */
+  cursor:pointer;           /* вимога */
+  background-color:#4D5AE5; /* вимога */
+  border:none;              /* вимога */
+  transition:background-color 250ms cubic-bezier(0.4, 0, 0.2, 1); /* вимога */
+  margin:0 auto; /* центрування */
+  border-radius:4px; /* узгоджено зі стилістикою */
+}
+.send-btn:hover,
+.send-btn:focus{ background-color:#404bbf; }
